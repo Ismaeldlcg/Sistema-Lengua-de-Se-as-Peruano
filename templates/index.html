@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reconocimiento LSP · Alfabeto dactilológico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="loom-strip" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark">LSP</span>
+      <div class="brand-text">
+        <h1>Reconocimiento de Lengua de Señas Peruana</h1>
+        <p>Alfabeto dactilológico · Centro de Salud Asillo, Puno</p>
+      </div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Conectando con el modelo…</span>
+    </div>
+  </div>
+</header>
+
+<div class="loom-strip" aria-hidden="true"></div>
+
+<main class="wrap main-grid">
+
+  <section class="panel capture-panel">
+    <div class="mode-tabs" role="tablist" aria-label="Modo de entrada">
+      <button class="mode-tab is-active" id="tabUpload" role="tab" aria-selected="true">Subir imagen</button>
+      <button class="mode-tab" id="tabCamera" role="tab" aria-selected="false">Cámara en vivo</button>
+    </div>
+
+    <div class="capture-frame">
+      <div class="corner corner-tl" aria-hidden="true"></div>
+      <div class="corner corner-tr" aria-hidden="true"></div>
+      <div class="corner corner-bl" aria-hidden="true"></div>
+      <div class="corner corner-br" aria-hidden="true"></div>
+
+      <!-- Modo: subir imagen -->
+      <div class="capture-view" id="viewUpload">
+        <img id="previewImg" alt="Vista previa de la seña" hidden>
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 16V4M12 4l-4 4M12 4l4 4"/>
+            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <span class="dz-title">Arrastra una foto de la seña</span>
+          <span class="dz-sub">o toca para elegir un archivo · JPG, PNG</span>
+        </label>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+
+      <!-- Modo: cámara -->
+      <div class="capture-view" id="viewCamera" hidden>
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlayCanvas"></canvas>
+        <div class="live-badge" id="liveBadge" hidden>
+          <span class="live-dot"></span>EN VIVO
+        </div>
+      </div>
+    </div>
+
+    <div class="capture-actions">
+      <button class="btn btn-ghost" id="btnClear">Limpiar</button>
+      <button class="btn btn-primary" id="btnCameraToggle" hidden>Iniciar cámara</button>
+      <button class="btn btn-primary" id="btnPredict" disabled>Reconocer seña</button>
+    </div>
+
+    <canvas id="captureCanvas" hidden></canvas>
+  </section>
+
+  <section class="panel result-panel">
+    <h2 class="panel-title">Resultado</h2>
+
+    <div class="result-empty" id="resultEmpty">
+      <span class="glyph">?</span>
+      <p>Sube una imagen o activa la cámara para reconocer una letra del abecedario LSP.</p>
+    </div>
+
+    <div class="result-content" id="resultContent" hidden>
+      <div class="result-main">
+        <div class="letter-big" id="resultLetter">A</div>
+        <div class="confidence-block">
+          <div class="confidence-label">
+            <span>Confianza</span>
+            <span class="confidence-value" id="confidenceValue">0%</span>
+          </div>
+          <div class="confidence-track">
+            <div class="confidence-fill" id="confidenceFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top5-block">
+        <h3>Otras posibles letras</h3>
+        <ul class="top5-list" id="top5List"></ul>
+      </div>
+    </div>
+
+    <div class="result-warning" id="resultWarning" hidden>
+      <p id="warningText">No se detectó una mano válida en la imagen.</p>
+    </div>
+  </section>
+
+  <section class="panel alphabet-panel">
+    <h2 class="panel-title">Abecedario disponible <span class="count" id="alphabetCount">(cargando…)</span></h2>
+    <p class="alphabet-note">Este modelo reconoce señas estáticas. Las letras que requieren movimiento (como J y Z) no están incluidas.</p>
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Proyecto académico · Universidad Nacional del Altiplano · Escuela Profesional de Ingeniería de Sistemas</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
